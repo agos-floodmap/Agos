@@ -15,16 +15,15 @@ Using local files via ES modules (<script type="module">) avoids modifying
 layouts/header.php, layouts/footer.php, assets/cdrrmo.js, or assets/styles.css.
 
 
-2. View Integration (view/cdrrmo/flood_reports.php)
----------------------------------------------------
-In the "City map" card (<aside class="card city-map">):
+2. Reusable View Component (layouts/city_map.php)
+-----------------------------------------------
+Both view/cdrrmo/flood_reports.php and view/cdrrmo/hazard_map.php include
+layouts/city_map.php, which is the single source of truth for the map UI:
   - Loads assets/maplibre/maplibre-gl.css.
-  - Replaces the placeholder <svg> with <div id="cityMap">.
-  - Passes PHP $reports to JavaScript via window.CITY_REPORTS.
+  - Renders the <aside class="card city-map"> with <div id="cityMap"> and the
+    "Full view" button (#cityMapExpandBtn).
+  - Passes page data and list/table click selectors via window.CITY_MAP_CONFIG.
   - Loads assets/map/hazard-map.js as type="module".
-  - Adds a "Full view" button (#cityMapExpandBtn) and .cdrrmo-grid.map-expanded
-    CSS rules so the map expands across the dashboard content area while keeping
-    the sidebar and topbar visible.
 
 
 3. Map Logic (assets/map/hazard-map.js)
@@ -34,14 +33,14 @@ In the "City map" card (<aside class="card city-map">):
     framed to Baliwag, Bulacan (BALIWAG_BOUNDS + minimal maxBounds margin),
     draws the dashed red municipal boundary from assets/map/baliwag-boundary.geojson,
     and adds NavigationControl (zoom/compass) in the top-right corner.
-  - Plots markers from window.CITY_REPORTS when items include lng and lat
+  - Plots markers from window.CITY_MAP_CONFIG.items when items include lng and lat
     fields (no hardcoded sample coordinates).
-  - Colors markers green for "Passable" and red for impassable roads, with
-    click popups showing water level, road status, and report status.
+  - Colors markers green for "Passable" / "Cleared" and red otherwise, with
+    click popups showing water level, road status, and status.
   - Calls fitBounds() so all plotted markers fit cleanly inside the map box.
-  - Clicking a report card in #reportList flies the map to that marker.
+  - Clicking a row/card matching listSelector + itemSelector flies to that marker.
   - Clicking "Full view" toggles .map-expanded on .cdrrmo-grid, calls
-    map.resize(), and re-fits the markers.
+    map.resize(), and re-fits the map.
 
 
 4. Running Locally

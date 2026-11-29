@@ -1,17 +1,10 @@
 /**
- * MapLibre GL JS integration (standalone module to keep existing layouts/scripts untouched).
+ * MapLibre GL JS integration (reusable module via layouts/city_map.php).
  * - Imports named exports from ../maplibre/maplibre-gl.mjs and renders OpenStreetMap tiles.
- * - Plots window.CITY_REPORTS markers on #cityMap, flies to clicked report cards,
- *   and toggles the dashboard-area "Full view" layout via #cityMapExpandBtn.
+ * - Reads window.CITY_MAP_CONFIG, plots markers with lng/lat on #cityMap,
+ *   flies to clicked list/table rows, and toggles dashboard "Full view".
  */
 import * as maplibregl from '../maplibre/maplibre-gl.mjs';
-
-function findCoords(item) {
-    if (item.lng != null && item.lat != null) {
-        return [Number(item.lng), Number(item.lat)];
-    }
-    return null;
-}
 
 const BALIWAG_BOUNDS = [
     [120.8499, 14.9068], // Southwest
@@ -20,13 +13,32 @@ const BALIWAG_BOUNDS = [
 
 const BALIWAG_BOUNDARY_URL = new URL('./baliwag-boundary.geojson', import.meta.url).href;
 
+function findCoords(item) {
+    if (item && item.lng != null && item.lat != null) {
+        return [Number(item.lng), Number(item.lat)];
+    }
+    return null;
+}
+
+function fitMapToCoords(map, coordsList) {
+    if (!coordsList.length) return;
+    if (coordsList.length === 1) {
+        map.setCenter(coordsList[0]);
+        map.setZoom(14.5);
+        return;
+    }
+    const bounds = new maplibregl.LngLatBounds();
+    coordsList.forEach((c) => bounds.extend(c));
+    map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+}
+
 function createOsmMap(container) {
     const map = new maplibregl.Map({
         container,
         style: {
             version: 8,
             sources: {
-                osm: {
+                street: {
                     type: 'raster',
                     tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
                     tileSize: 256,
@@ -34,19 +46,15 @@ function createOsmMap(container) {
                 },
             },
             layers: [
-                {
-                    id: 'osm-tiles',
-                    type: 'raster',
-                    source: 'osm',
-                },
+                { id: 'layer-street', type: 'raster', source: 'street' },
             ],
         },
         bounds: BALIWAG_BOUNDS,
         fitBoundsOptions: { padding: 18 },
         minZoom: 11.5,
         maxBounds: [
-            [120.835, 14.895], // Southwest (minimal surrounding margin)
-            [120.938, 15.028], // Northeast (minimal surrounding margin)
+            [120.835, 14.895],
+            [120.938, 15.028],
         ],
     });
 
@@ -73,56 +81,58 @@ function createOsmMap(container) {
     return map;
 }
 
-function fitMapToCoords(map, coordsList) {
-    if (!coordsList.length) return;
-    if (coordsList.length === 1) {
-        map.setCenter(coordsList[0]);
-        map.setZoom(14.5);
-        return;
-    }
-    const bounds = new maplibregl.LngLatBounds();
-    coordsList.forEach((c) => bounds.extend(c));
-    map.fitBounds(bounds, { padding: 48, maxZoom: 15, duration: 0 });
+function isPositiveStatus(item) {
+    const road = (item.road || '').toLowerCase();
+    return road === 'passable' || item.status === 'Cleared';
 }
 
-// 1. City map in view/cdrrmo/flood_reports.php
-const cityMapEl = document.getElementById('cityMap');
-if (cityMapEl) {
-    const map = createOsmMap('cityMap');
-    const reports = Array.isArray(window.CITY_REPORTS) ? window.CITY_REPORTS : [];
+function buildPopupHtml(item) {
+    const title = item.title || item.area || '';
+    const water = item.level || item.water || '';
+    const road  = item.road || '';
+    const status = item.status || '';
+    return `
+        <div style="font-family: Inter, sans-serif; font-size: 13px; line-height: 1.4;">
+            <strong>${title}</strong><br>
+            Water: <span>${water}</span><br>
+            Road: <span>${road}</span><br>
+            Status: <strong>${status}</strong>
+        </div>
+    `;
+}
+
+function initCityMap() {
+    const mapEl = document.getElementById('cityMap');
+    if (!mapEl) return;
+
+    const config  = window.CITY_MAP_CONFIG || {};
+    const items   = Array.isArray(config.items) ? config.items : [];
+    const map     = createOsmMap('cityMap');
     const markers = new Map();
 
-    reports.forEach((r) => {
-        const coords = findCoords(r);
+    items.forEach((item) => {
+        const coords = findCoords(item);
         if (!coords) return;
 
-        const isPassable = (r.road || '').toLowerCase() === 'passable';
-        const color = isPassable ? '#16a34a' : '#dc2626';
-        const popup = new maplibregl.Popup({ offset: 22 }).setHTML(`
-            <div style="font-family: Inter, sans-serif; font-size: 13px; line-height: 1.4;">
-                <strong>${r.title}</strong><br>
-                Water: <span>${r.level}</span><br>
-                Road: <span>${r.road}</span><br>
-                Status: <strong>${r.status}</strong>
-            </div>
-        `);
-
+        const color  = isPositiveStatus(item) ? '#16a34a' : '#dc2626';
+        const popup  = new maplibregl.Popup({ offset: 22 }).setHTML(buildPopupHtml(item));
         const marker = new maplibregl.Marker({ color })
             .setLngLat(coords)
             .setPopup(popup)
             .addTo(map);
 
-        markers.set(r.title, { marker, coords });
+        const key = item.title || item.area || '';
+        if (key) markers.set(key, { marker, coords });
     });
 
     fitMapToCoords(map, Array.from(markers.values(), (m) => m.coords));
 
     if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(() => map.resize()).observe(cityMapEl);
+        new ResizeObserver(() => map.resize()).observe(mapEl);
     }
 
     const expandBtn = document.getElementById('cityMapExpandBtn');
-    const grid = cityMapEl.closest('.cdrrmo-grid');
+    const grid = mapEl.closest('.cdrrmo-grid');
     if (expandBtn && grid) {
         expandBtn.addEventListener('click', () => {
             const expanded = grid.classList.toggle('map-expanded');
@@ -140,61 +150,21 @@ if (cityMapEl) {
         });
     }
 
-    const reportList = document.getElementById('reportList');
-    if (reportList) {
-        reportList.addEventListener('click', (e) => {
-            const card = e.target.closest('.rcard');
-            if (!card) return;
-            const entry = markers.get(card.dataset.title);
-            if (!entry) return;
+    if (config.listSelector && config.itemSelector) {
+        const listEl = document.querySelector(config.listSelector);
+        if (listEl) {
+            listEl.addEventListener('click', (e) => {
+                const row = e.target.closest(config.itemSelector);
+                if (!row) return;
+                const key = row.dataset[config.keyAttr || 'title'];
+                const entry = markers.get(key);
+                if (!entry) return;
 
-            map.flyTo({ center: entry.coords, zoom: 15 });
-            entry.marker.togglePopup();
-        });
+                map.flyTo({ center: entry.coords, zoom: 15 });
+                entry.marker.togglePopup();
+            });
+        }
     }
 }
 
-// 2. Hazard map in view/cdrrmo/hazard_map.php
-const hazardMapEl = document.getElementById('hazardMap');
-if (hazardMapEl) {
-    const map = createOsmMap('hazardMap');
-    const rows = Array.isArray(window.HAZARD_ROWS) ? window.HAZARD_ROWS : [];
-    const markers = new Map();
-
-    rows.forEach((row) => {
-        const coords = findCoords(row);
-        if (!coords) return;
-
-        const color = row.status === 'Affected' ? '#dc2626' : '#16a34a';
-        const popup = new maplibregl.Popup({ offset: 25 }).setHTML(`
-            <div style="font-family: Inter, sans-serif; font-size: 13px; line-height: 1.4;">
-                <strong>${row.area}</strong><br>
-                Water: <span>${row.water}</span><br>
-                Road: <span>${row.road}</span><br>
-                Status: <strong>${row.status}</strong>
-            </div>
-        `);
-
-        const marker = new maplibregl.Marker({ color })
-            .setLngLat(coords)
-            .setPopup(popup)
-            .addTo(map);
-
-        markers.set(row.area, { marker, coords });
-    });
-
-    fitMapToCoords(map, Array.from(markers.values(), (m) => m.coords));
-
-    const table = document.getElementById('arTable');
-    if (table) {
-        table.addEventListener('click', (e) => {
-            const tr = e.target.closest('tbody tr');
-            if (!tr) return;
-            const entry = markers.get(tr.dataset.area);
-            if (!entry) return;
-
-            map.flyTo({ center: entry.coords, zoom: 15 });
-            entry.marker.togglePopup();
-        });
-    }
-}
+initCityMap();
