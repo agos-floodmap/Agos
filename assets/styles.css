@@ -873,19 +873,19 @@ a {
 .sidebar .brand-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 12px;
   padding: 4px 10px;
   margin-bottom: 28px;
   text-decoration: none;
   color: var(--ink);
-  font-size: 18px;
-  font-weight: 700;
+  font-size: 20px;
+  font-weight: 800;
 }
 
 .logo-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
   background: var(--primary);
   color: #fff;
   display: flex;
@@ -985,8 +985,14 @@ a {
   font-size: 11px;
   font-weight: 700;
   color: var(--ink-soft);
-  padding: 0 12px;
-  letter-spacing: .04em;
+  padding: 4px 12px 6px;
+  margin-top: 14px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.side-title:first-child {
+  margin-top: 0;
 }
 
 .chip-warn {
@@ -1490,6 +1496,10 @@ a {
   vertical-align: top;
 }
 
+.panel > .table-wrap:only-child .table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
 .table tr[hidden] {
   display: none;
 }
@@ -1633,6 +1643,10 @@ a {
     padding-top: 8px;
     flex-direction: row;
     border-top: 0;
+  }
+
+  .side-title {
+    display: none;
   }
 
   .topbar {
@@ -1842,12 +1856,8 @@ legend {
   color: var(--ink-soft);
 }
 
-.table tr.sel td {
-  background: var(--primary-tint);
-}
-
 .edit-panel {
-  margin: 20px 24px 24px;
+  margin: 0;
   padding: 22px;
   background: var(--primary-tint);
   border: 1px solid color-mix(in srgb, var(--primary) 25%, transparent);
