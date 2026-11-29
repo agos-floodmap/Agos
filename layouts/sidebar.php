@@ -4,7 +4,7 @@ $activePage = $activePage ?? 'flood';
 $basePath = $basePath ?? '';
 $sections = [
     'MAIN MENU' => [
-        'dashboard' => ['Dashboard', '#', '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
+        'dashboard' => ['Dashboard', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=dashboard', '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
     ],
     'MANAGEMENT' => [
         'flood'   => ['Flood Report', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=flood_reports', '<path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/>'],
@@ -15,7 +15,7 @@ $sections = [
 ];
 ?>
 <aside class="sidebar">
-    <a href="<?= $basePath ?>controllers/cdrrmo/cdrrmo_controller.php?page=flood_reports" class="logo">
+    <a href="<?= $basePath ?>controllers/cdrrmo/cdrrmo_controller.php?page=dashboard" class="logo">
         <span class="logo-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
                 <path d="M3 8c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1" />

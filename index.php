@@ -2,10 +2,8 @@
 
 require_once __DIR__ . '/models/db_model.php';
 
-if (!empty($_SESSION['user'])) {
-    header('Location: controllers/cdrrmo/cdrrmo_controller.php?page=flood_reports');
-    exit;
+if (isLoggedIn()) {
+    redirect('controllers/cdrrmo/cdrrmo_controller.php?page=dashboard');
 }
 
-header('Location: controllers/auth_controller.php');
-exit;
+redirect('controllers/auth_controller.php');

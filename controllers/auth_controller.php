@@ -21,16 +21,14 @@ function logout(): void
 {
     $_SESSION = [];
     session_destroy();
-    header('Location: ../index.php');
-    exit;
+    redirect('../index.php');
 }
 
 if (basename($_SERVER['SCRIPT_FILENAME']) === 'auth_controller.php') {
     if (($_GET['action'] ?? '') === 'logout') { logout(); }
 
-    if (!empty($_SESSION['user'])) {
-        header('Location: cdrrmo/cdrrmo_controller.php?page=flood_reports');
-        exit;
+    if (isLoggedIn()) {
+        redirect('cdrrmo/cdrrmo_controller.php?page=dashboard');
     }
 
     $error    = '';
@@ -44,8 +42,7 @@ if (basename($_SERVER['SCRIPT_FILENAME']) === 'auth_controller.php') {
         } else {
             $result = attemptLogin($username, $_POST['password'] ?? '');
             if ($result['ok']) {
-                header('Location: cdrrmo/cdrrmo_controller.php?page=flood_reports');
-                exit;
+                redirect('cdrrmo/cdrrmo_controller.php?page=dashboard');
             }
             $error = $result['error'];
         }
