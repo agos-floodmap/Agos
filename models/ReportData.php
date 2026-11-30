@@ -50,3 +50,36 @@ function evacuationCenters(): array
         ['name' => 'Concepcion Elementary School', 'barangay' => 'Concepcion', 'type' => 'Temporary', 'families' => 12, 'capacity' => 30, 'status' => 'Open'],
     ];
 }
+
+function brgyReports(string $brgy = 'Tibag'): array
+{
+    return [
+        ['id' => 'B-001', 'title' => "$brgy, near Bustos bridge", 'level' => '0.3 m', 'road' => 'Passable',                       'source' => 'Barangay tanod', 'time' => '3:35 PM', 'media' => 'Photo', 'status' => 'pending'],
+        ['id' => 'B-002', 'title' => "$brgy Main Street",          'level' => '0.5 m', 'road' => 'Not passable to light vehicles', 'source' => 'Resident',       'time' => '3:42 PM', 'media' => 'Video', 'status' => 'pending'],
+    ];
+}
+
+function brgyAreasAndRoads(string $brgy = 'Tibag'): array
+{
+    return [
+        ['area' => "$brgy Main Street",          'water' => '0.5 m', 'road' => 'Not passable to light vehicles', 'updated' => '3:42 PM', 'status' => 'Affected'],
+        ['area' => "$brgy, near Bustos bridge",  'water' => '0.3 m', 'road' => 'Passable',                       'updated' => '3:35 PM', 'status' => 'Affected'],
+        ['area' => "$brgy Purok 3",              'water' => 'None',  'road' => 'Passable',                       'updated' => '2:15 PM', 'status' => 'Cleared'],
+    ];
+}
+
+function brgyEvacuationCenters(string $brgy = 'Tibag'): array
+{
+    return [
+        ['name' => "$brgy Barangay Hall",     'barangay' => $brgy, 'type' => 'Temporary', 'families' => 15, 'capacity' => 15, 'status' => 'Full'],
+        ['name' => "$brgy Elementary School", 'barangay' => $brgy, 'type' => 'Permanent', 'families' => 10, 'capacity' => 30, 'status' => 'Open'],
+    ];
+}
+
+function brgyRecords(string $brgy = 'Tibag'): array
+{
+    return [
+        ['date' => '2026-11-19', 'label' => 'Nov 19, 3:35 PM', 'place' => "$brgy Main Street", 'water' => '0.5 m', 'road' => 'Not passable to light vehicles', 'report' => 'Verified', 'alert' => 'Sent'],
+        ['date' => '2026-10-24', 'label' => 'Oct 24, 1:10 PM', 'place' => "$brgy Purok 3",     'water' => '0.2 m', 'road' => 'Passable',                       'report' => 'Verified', 'alert' => 'None'],
+    ];
+}

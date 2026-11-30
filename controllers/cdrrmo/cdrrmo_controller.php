@@ -2,7 +2,7 @@
 
 $basePath = '../../';
 require_once __DIR__ . '/../../models/db_model.php';
-$user = requireLogin($basePath);
+$user = requireRole('cdrrmo', $basePath);
 require_once __DIR__ . '/../../models/ReportData.php';
 
 $pages = [

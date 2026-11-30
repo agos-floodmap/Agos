@@ -47,6 +47,25 @@ function requireLogin(string $basePath = '../'): array
     return $user;
 }
 
+/** Return the dashboard URL for a given user role. */
+function dashboardUrlForRole(string $role, string $basePath = ''): string
+{
+    return $role === 'barangay'
+        ? $basePath . 'controllers/brgy/brgy_controller.php?page=dashboard'
+        : $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=dashboard';
+}
+
+/** Ensure user is logged in and matches the expected role. */
+function requireRole(string $expectedRole, string $basePath = '../../'): array
+{
+    $user = requireLogin($basePath);
+    $role = $user['role'] ?? 'cdrrmo';
+    if ($role !== $expectedRole) {
+        redirect(dashboardUrlForRole($role, $basePath));
+    }
+    return $user;
+}
+
 /** Map a status label to its shared CSS badge class. */
 function statusBadgeClass(string $status): string
 {

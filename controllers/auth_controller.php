@@ -8,13 +8,25 @@ function attemptLogin(string $username, string $password): array
     if ($username === '' || $password === '') {
         return ['ok' => false, 'error' => 'Enter your username and password.'];
     }
+
+    $role     = 'cdrrmo';
+    $barangay = 'Tibag';
+    if (preg_match('/(brgy|barangay)[_\-\s]*([a-z0-9]+)?/i', $username, $m)) {
+        $role = 'barangay';
+        if (!empty($m[2])) {
+            $barangay = ucfirst(strtolower($m[2]));
+        }
+    }
+
     session_regenerate_id(true);
     $_SESSION['user'] = [
         'username' => $username,
         'name'     => ucfirst($username),
         'initials' => strtoupper(substr($username, 0, 2)),
+        'role'     => $role,
+        'barangay' => $barangay,
     ];
-    return ['ok' => true];
+    return ['ok' => true, 'role' => $role];
 }
 
 function logout(): void
@@ -28,7 +40,7 @@ if (basename($_SERVER['SCRIPT_FILENAME']) === 'auth_controller.php') {
     if (($_GET['action'] ?? '') === 'logout') { logout(); }
 
     if (isLoggedIn()) {
-        redirect('cdrrmo/cdrrmo_controller.php?page=dashboard');
+        redirect(dashboardUrlForRole(currentUser()['role'] ?? 'cdrrmo', '../'));
     }
 
     $error    = '';
@@ -42,7 +54,7 @@ if (basename($_SERVER['SCRIPT_FILENAME']) === 'auth_controller.php') {
         } else {
             $result = attemptLogin($username, $_POST['password'] ?? '');
             if ($result['ok']) {
-                redirect('cdrrmo/cdrrmo_controller.php?page=dashboard');
+                redirect(dashboardUrlForRole($result['role'], '../'));
             }
             $error = $result['error'];
         }
