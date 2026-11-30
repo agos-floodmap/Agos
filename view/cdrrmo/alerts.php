@@ -33,6 +33,32 @@
                         </div>
                     </div>
 
+                    <div class="field">
+                        <label for="alEvac">Nearest open evacuation center</label>
+                        <select id="alEvac" class="select">
+                            <?php foreach ($centers as $c): ?>
+                                <option value="<?= htmlspecialchars($c['name'] . ' • ' . $c['status'] . ' (' . $c['families'] . '/' . $c['capacity'] . ' families)') ?>"
+                                        <?= $c['status'] === 'Full' ? 'disabled' : '' ?>>
+                                    <?= htmlspecialchars($c['name']) ?> (<?= htmlspecialchars($c['status']) ?> · <?= (int) $c['families'] ?>/<?= (int) $c['capacity'] ?> families)
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+
+                    <fieldset class="checks">
+                        <legend>Alert channels</legend>
+                        <div class="channel-row">
+                            <label class="check">
+                                <input type="checkbox" name="channel" value="online" checked>
+                                <span>Online / Web</span>
+                            </label>
+                            <label class="check">
+                                <input type="checkbox" name="channel" value="sms" checked>
+                                <span>SMS</span>
+                            </label>
+                        </div>
+                    </fieldset>
+
                     <fieldset class="checks">
                         <legend>Send to</legend>
                         <label class="check">
@@ -59,8 +85,8 @@
                     </div>
                 </form>
 
-                <aside style="position: relative;">
-                    <div class="phone-label" style="position: absolute; bottom: 100%; left: 0; margin-bottom: 6px;">Public view</div>
+                <aside class="phone-aside">
+                    <div class="phone-label phone-label-top">Public view</div>
                     <div class="phone">
                         <div class="phone-status" aria-hidden="true">
                             <span>9:41</span>
@@ -93,6 +119,10 @@
                                 </div>
                             </div>
                             <button type="button" class="btn btn-primary btn-block" id="viewRoute">View safe route</button>
+                            <div class="pv-tip pv-evac-box">
+                                <strong>Nearest evacuation center</strong>
+                                <p id="pvEvac"></p>
+                            </div>
                             <div class="pv-tip">
                                 <strong>Safety reminder</strong>
                                 <p>Avoid flooded streets and follow CDRRMO advisories.</p>
@@ -107,4 +137,14 @@
         </main>
     </div>
 </div>
+<script>
+(() => {
+    const sel = document.getElementById('alEvac');
+    const out = document.getElementById('pvEvac');
+    if (!sel || !out) return;
+    const sync = () => { out.textContent = sel.value || 'No open center selected'; };
+    sel.addEventListener('change', sync);
+    sync();
+})();
+</script>
 <?php require __DIR__ . "/../../layouts/footer.php"; ?>

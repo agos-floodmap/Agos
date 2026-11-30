@@ -117,6 +117,44 @@
                     </div>
                 </div>
             </section>
+
+            <section class="card panel">
+                <div class="panel-head">
+                    <div>
+                        <h2>Evacuation Centers &amp; Relief Planning</h2>
+                        <div class="dash-sub"><?= (int) $totalFamilies ?> evacuated families total · <?= (int) $openCenters ?> of <?= count($centers) ?> centers open</div>
+                    </div>
+                    <a class="link" href="<?= $basePath ?>controllers/cdrrmo/cdrrmo_controller.php?page=evacuation_centers">Manage centers</a>
+                </div>
+                <div class="table-wrap">
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>EVACUATION CENTER</th>
+                                <th>BARANGAY</th>
+                                <th>TYPE</th>
+                                <th>FAMILIES</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($centers as $c): ?>
+                                <tr>
+                                    <td><strong><?= e($c['name']) ?></strong></td>
+                                    <td><?= e($c['barangay']) ?></td>
+                                    <td><?= e($c['type']) ?></td>
+                                    <td class="mono"><?= (int) $c['families'] ?> / <?= (int) $c['capacity'] ?></td>
+                                    <td>
+                                        <span class="status-tag <?= statusBadgeClass($c['status']) ?>">
+                                            <?= e($c['status']) ?>
+                                        </span>
+                                    </td>
+                                </tr>
+                            <?php endforeach; ?>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
         </main>
     </div>
 </div>

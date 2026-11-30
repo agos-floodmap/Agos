@@ -2248,3 +2248,123 @@ legend {
     grid-template-columns: 1fr;
   }
 }
+
+/* Universal helpers & City Map / Evacuation / Hazard / Alert additions */
+.content-rel {
+  position: relative;
+}
+
+.stack-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cdrrmo-grid {
+  flex: 1;
+  align-items: start;
+}
+
+.cdrrmo-grid .city-map {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 204px);
+  min-height: 380px;
+  position: sticky;
+  top: 92px;
+}
+
+.city-map-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.city-map-head h2 {
+  margin: 0;
+}
+
+.city-map-canvas {
+  width: 100%;
+  flex: 1;
+  min-height: 340px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.cdrrmo-grid.map-expanded > div:first-child {
+  display: none;
+}
+
+.cdrrmo-grid.map-expanded .city-map {
+  grid-column: 1 / -1;
+  position: static;
+}
+
+.modal-backdrop-local {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  background: rgba(245, 247, 250, 0.55);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-grid-equal {
+  grid-template-columns: 1fr 1fr;
+}
+
+.step-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.edit-grid-2col {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.radios-full {
+  grid-column: 1 / -1;
+}
+
+.radio-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+}
+
+.channel-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.pv-evac-box {
+  background: var(--surface);
+  border-color: var(--border);
+}
+
+.pv-evac-box p {
+  margin-top: 4px;
+}
+
+.phone-aside {
+  position: relative;
+}
+
+.phone-label-top {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  margin-bottom: 6px;
+}

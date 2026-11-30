@@ -31,7 +31,14 @@
                                 <div>
                                     <h3><?= htmlspecialchars($r["title"]) ?></h3>
                                     <p><strong class="mono"><?= $r["level"] ?></strong> | <?= $r["road"] ?></p>
-                                    <p class="rcard-sub"><?= $r["source"] ?> | <?= $r["time"] ?> | <?= $r["media"] ?></p>
+                                    <p class="rcard-sub">
+                                        <?= $r["source"] ?> | <?= $r["time"] ?> | <?= $r["media"] ?>
+                                        <?php if (!empty($r['lat']) && !empty($r['lng'])): ?>
+                                            | <span class="mono">GPS: <?= htmlspecialchars($r['lat'] . ', ' . $r['lng']) ?></span>
+                                        <?php else: ?>
+                                            | <span class="mono">GPS: Live</span>
+                                        <?php endif; ?>
+                                    </p>
                                 </div>
                                 <div class="rcard-action">
                                     <button class="btn btn-primary" data-review>Review</button>

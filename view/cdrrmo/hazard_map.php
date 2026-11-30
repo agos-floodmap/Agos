@@ -12,7 +12,7 @@
             </section>
 
             <section class="cdrrmo-grid">
-                <div style="display: flex; flex-direction: column; gap: 20px;">
+                <div class="stack-col">
                     <section class="card panel">
                         <div class="table-wrap">
                             <table class="table" id="arTable">
@@ -47,21 +47,30 @@
 
                     <section class="edit-panel" id="editPanel">
                         <h2 id="editTitle">Update area</h2>
-                        <div class="edit-grid">
+                        <div class="edit-grid edit-grid-2col">
                             <div class="field">
                                 <label for="arWater">Water level</label>
                                 <input type="text" id="arWater" class="input" placeholder="e.g. 0.5 m">
                             </div>
-                            <fieldset class="radios">
+                            <div class="field">
+                                <label for="arRef">Reference / Ground level</label>
+                                <input type="text" id="arRef" class="input" placeholder="e.g. Pole marker 1.8 m">
+                            </div>
+                            <fieldset class="radios radios-full">
                                 <legend>Road status</legend>
-                                <label><input type="radio" name="road" value="Passable"> Passable</label>
-                                <label><input type="radio" name="road" value="Not passable to light vehicles"> Not passable to light vehicles</label>
-                                <label><input type="radio" name="road" value="Not passable"> Not passable</label>
+                                <div class="radio-row">
+                                    <label><input type="radio" name="road" value="Passable"> Passable</label>
+                                    <label><input type="radio" name="road" value="Passable by foot only"> Passable by foot only</label>
+                                    <label><input type="radio" name="road" value="Not passable to light vehicles"> Not passable to light vehicles</label>
+                                    <label><input type="radio" name="road" value="Not passable"> Not passable</label>
+                                </div>
                             </fieldset>
-                            <fieldset class="radios">
+                            <fieldset class="radios radios-full">
                                 <legend>Area status</legend>
-                                <label><input type="radio" name="area" value="Affected"> Affected</label>
-                                <label><input type="radio" name="area" value="Cleared"> Cleared</label>
+                                <div class="radio-row">
+                                    <label><input type="radio" name="area" value="Affected"> Affected</label>
+                                    <label><input type="radio" name="area" value="Cleared"> Cleared</label>
+                                </div>
                             </fieldset>
                         </div>
                         <div class="edit-actions">

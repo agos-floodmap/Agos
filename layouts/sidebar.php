@@ -7,10 +7,11 @@ $sections = [
         'dashboard' => ['Dashboard', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=dashboard', '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>'],
     ],
     'MANAGEMENT' => [
-        'flood'   => ['Flood Report', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=flood_reports', '<path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/>'],
-        'map'     => ['Hazard Map', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=hazard_map', '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'],
-        'alerts'  => ['Alerts', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=alerts', '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>'],
-        'records' => ['Records', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=records', '<path d="M3 7h7l2 2h9v10H3zM3 7V5h7"/>'],
+        'flood'      => ['Flood Report',       $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=flood_reports',      '<path d="M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4"/>'],
+        'map'        => ['Hazard Map',         $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=hazard_map',         '<path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2zM9 4v14M15 6v14"/>'],
+        'evacuation' => ['Evacuation Centers', $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=evacuation_centers', '<path d="M3 10L12 3l9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+        'alerts'     => ['Alerts',             $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=alerts',             '<path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 20a2 2 0 0 0 4 0"/>'],
+        'records'    => ['Records',            $basePath . 'controllers/cdrrmo/cdrrmo_controller.php?page=records',            '<path d="M3 7h7l2 2h9v10H3zM3 7V5h7"/>'],
     ],
 ];
 ?>

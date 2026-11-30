@@ -40,3 +40,13 @@ function cityRecords(): array
         ['date' => '2026-10-24', 'label' => 'Oct 24, 1:30 PM', 'place' => 'Makinabang',  'water' => 'None',  'road' => 'None',         'report' => 'Rejected', 'alert' => 'None'],
     ];
 }
+
+function evacuationCenters(): array
+{
+    return [
+        ['name' => 'Baliwag North Central School', 'barangay' => 'Poblacion',  'type' => 'Permanent', 'families' => 28, 'capacity' => 40, 'status' => 'Open'],
+        ['name' => 'Sabang Covered Court',         'barangay' => 'Sabang',     'type' => 'Permanent', 'families' => 36, 'capacity' => 40, 'status' => 'Nearly Full'],
+        ['name' => 'Tibag Barangay Hall',          'barangay' => 'Tibag',      'type' => 'Temporary', 'families' => 15, 'capacity' => 15, 'status' => 'Full'],
+        ['name' => 'Concepcion Elementary School', 'barangay' => 'Concepcion', 'type' => 'Temporary', 'families' => 12, 'capacity' => 30, 'status' => 'Open'],
+    ];
+}

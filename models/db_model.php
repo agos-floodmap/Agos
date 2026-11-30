@@ -46,3 +46,14 @@ function requireLogin(string $basePath = '../'): array
     }
     return $user;
 }
+
+/** Map a status label to its shared CSS badge class. */
+function statusBadgeClass(string $status): string
+{
+    return match ($status) {
+        'Full', 'Affected', 'Rejected' => 'st-high',
+        'Nearly Full', 'pending'       => 'st-pending',
+        'Verified', 'Sent'             => 'st-verified',
+        default                        => 'st-low',
+    };
+}
