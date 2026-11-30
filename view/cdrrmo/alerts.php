@@ -59,8 +59,8 @@
                     </div>
                 </form>
 
-                <aside>
-                    <div class="phone-label">Public view</div>
+                <aside style="position: relative;">
+                    <div class="phone-label" style="position: absolute; bottom: 100%; left: 0; margin-bottom: 6px;">Public view</div>
                     <div class="phone">
                         <div class="phone-status" aria-hidden="true">
                             <span>9:41</span>

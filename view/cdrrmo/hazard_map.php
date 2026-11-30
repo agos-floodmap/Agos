@@ -12,7 +12,7 @@
             </section>
 
             <section class="cdrrmo-grid">
-                <div>
+                <div style="display: flex; flex-direction: column; gap: 20px;">
                     <section class="card panel">
                         <div class="table-wrap">
                             <table class="table" id="arTable">
